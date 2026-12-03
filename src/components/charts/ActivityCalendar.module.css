@@ -1,0 +1,12 @@
+.scroll { overflow-x: auto; padding-bottom: 6px; }
+.grid { display: grid; grid-template-rows: repeat(7, 16px); grid-auto-flow: column; grid-auto-columns: 16px; gap: 4px; width: max-content; }
+.cell { display: inline-block; width: 16px; height: 16px; border-radius: 4px; background: var(--secondary); }
+.cell[data-level="1"] { background: rgba(245, 166, 35, .35); }
+.cell[data-level="2"] { background: rgba(245, 166, 35, .65); }
+.cell[data-level="3"] { background: var(--accent); }
+.cell[data-level="future"] { background: transparent; border: 1px dashed var(--border); }
+.cell[data-today="true"] { outline: 2px solid var(--text); outline-offset: 1px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; color: var(--muted); font-size: .9rem; align-items: center; }
+.meta b { color: var(--text); }
+.legend { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.legend .cell { width: 12px; height: 12px; }

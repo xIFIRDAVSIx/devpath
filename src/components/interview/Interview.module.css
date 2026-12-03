@@ -1,0 +1,896 @@
+.page {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 38px 0 76px;
+  color: var(--text);
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.eyebrow,
+.resultEyebrow {
+  margin: 0 0 9px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+.lead {
+  max-width: 670px;
+  margin: 13px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.questionCounter {
+  display: grid;
+  min-width: 135px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.questionCounter strong {
+  color: var(--accent);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.questionCounter span {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.statCard {
+  min-width: 0;
+  padding: 17px 19px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.statLabel {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.statValue {
+  display: block;
+  margin-top: 8px;
+  font-size: 26px;
+  letter-spacing: -.03em;
+}
+
+.statValue small {
+  margin-left: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.statHint {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.weakList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.weakList span {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.notice {
+  display: flex;
+  gap: 11px;
+  padding: 13px 15px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--secondary);
+}
+
+.noticeMark {
+  display: grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.notice p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.notice strong {
+  color: var(--text);
+}
+
+.modeTabs {
+  display: flex;
+  gap: 7px;
+  padding: 5px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.modeTab {
+  flex: 1;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.modeTabActive {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.referenceSection,
+.trainingSection {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.referenceHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 17px;
+}
+
+.referenceHeader h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.referenceHeader p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.resultCount,
+.filterSummary {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.searchGlyph {
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.searchBox input::placeholder,
+.answerInput::placeholder {
+  color: var(--muted);
+  opacity: .8;
+}
+
+.clearSearch {
+  width: 27px;
+  height: 27px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.categoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.categoryTab {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.categoryTabActive {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  color: var(--accent);
+}
+
+.filterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 17px 0 12px;
+}
+
+.selectLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.selectLabel select {
+  min-height: 35px;
+  padding: 0 30px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.questionList {
+  display: grid;
+  gap: 8px;
+}
+
+.questionCard {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.questionCardExpanded {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+
+.questionButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.questionMain {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.questionNumber {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+.questionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.questionEnglish {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.questionMeta {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.levelBadge {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.level_intern {
+  color: var(--success);
+}
+
+.level_junior {
+  color: var(--accent);
+}
+
+.level_middle {
+  color: var(--danger);
+}
+
+.expandMark {
+  color: var(--accent);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.answerContent {
+  padding: 3px 17px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.answerContent h4,
+.followUps h4,
+.exampleBlock h4 {
+  margin: 14px 0 7px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.answerContent p {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.exampleBlock pre,
+.referenceAnswer pre {
+  overflow-x: auto;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--secondary);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.followUps ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 19px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.moreButton,
+.secondaryButton {
+  display: block;
+  min-height: 42px;
+  padding: 0 18px;
+  margin: 16px auto 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--secondary);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.emptyState {
+  padding: 35px 18px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-m);
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.trainingSection {
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.trainingTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trainingLabel {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.trainingMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.trainingQuestion {
+  max-width: 850px;
+  margin: 22px 0 5px;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.trainingEnglish {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.trainingInstruction {
+  margin: 14px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.answerLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.answerInput {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  outline: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.answerInput:disabled {
+  opacity: .78;
+}
+
+.answerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.answerFooter>span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.primaryButton {
+  min-height: 43px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.primaryButton:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.errorMessage {
+  margin: 11px 0 0;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.resultPanel {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.resultHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resultHeading h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.resultEyebrow {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 9px;
+}
+
+.scoreValue {
+  color: var(--accent);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.scoreValue small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.scoreTrack {
+  overflow: hidden;
+  height: 9px;
+  margin: 16px 0;
+  border-radius: 99px;
+  background: var(--secondary);
+}
+
+.scoreFill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .25s ease;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.metricGrid>div {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+}
+
+.metricGrid span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.metricGrid strong {
+  font-size: 15px;
+}
+
+.coverageGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.coverageGrid section,
+.suggestionBox,
+.modelAnswer {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+}
+
+.coverageGrid h4,
+.suggestionBox h4,
+.modelAnswer h4,
+.referenceAnswer summary {
+  margin: 0 0 9px;
+  font-size: 12px;
+}
+
+.coveredList,
+.missedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.coveredList li,
+.missedList li {
+  padding: 5px 7px;
+  border-radius: var(--radius-s);
+  background: var(--secondary);
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.coveredList li {
+  border: 1px solid color-mix(in srgb, var(--success) 40%, var(--border));
+}
+
+.missedList li {
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--border));
+}
+
+.smallMuted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.suggestionBox,
+.modelAnswer {
+  margin-top: 12px;
+}
+
+.suggestionBox {
+  background: var(--secondary);
+}
+
+.suggestionBox h4 {
+  color: var(--accent);
+}
+
+.modelAnswer h4 {
+  color: var(--success);
+}
+
+.suggestionBox p,
+.modelAnswer p,
+.referenceAnswer p {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.referenceAnswer {
+  padding: 13px 14px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+}
+
+.referenceAnswer summary {
+  margin: 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.referenceAnswer p {
+  margin-top: 12px;
+}
+
+.savedNote {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.secondaryButton {
+  margin: 13px 0 0;
+}
+
+.loading {
+  padding: 30px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:where(.page) button:focus-visible,
+:where(.page) input:focus-visible,
+:where(.page) select:focus-visible,
+:where(.page) textarea:focus-visible,
+:where(.page) summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: min(100% - 26px, 1120px);
+    padding-top: 25px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+  }
+
+  .questionCounter {
+    min-width: 105px;
+    padding: 13px;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .weakStat {
+    grid-column: 1 / -1;
+  }
+
+  .referenceSection {
+    padding: 15px;
+  }
+
+  .questionButton {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pageHeader {
+    display: grid;
+  }
+
+  .questionCounter {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    width: fit-content;
+  }
+
+  .questionCounter span {
+    margin-top: 0;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .statCard {
+    padding: 13px;
+  }
+
+  .statValue {
+    font-size: 22px;
+  }
+
+  .notice {
+    padding: 11px;
+  }
+
+  .referenceHeader {
+    align-items: flex-start;
+  }
+
+  .referenceHeader p {
+    max-width: 270px;
+  }
+
+  .questionMeta {
+    gap: 6px;
+  }
+
+  .questionEnglish {
+    display: none;
+  }
+
+  .levelBadge {
+    padding: 4px 6px;
+  }
+
+  .trainingTopline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .answerFooter {
+    align-items: flex-end;
+  }
+
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .coverageGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resultPanel {
+    padding: 14px;
+  }
+}

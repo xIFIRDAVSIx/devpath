@@ -1,0 +1,351 @@
+.page {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  color: var(--text);
+}
+
+.header {
+  display: grid;
+  gap: 8px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+}
+
+.search {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 11px 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+}
+
+.select,
+.button,
+.secondaryButton,
+.filterButton {
+  min-height: 40px;
+  padding: 9px 13px;
+  color: var(--text);
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.button {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.secondaryButton {
+  background: var(--surface);
+}
+
+.filterButton[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.button:disabled,
+.secondaryButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+
+.taskCard,
+.panel {
+  min-width: 0;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+}
+
+.taskCard {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.taskCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.cardTop,
+.metaRow,
+.resultHeader,
+.actions,
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cardTop,
+.resultHeader,
+.sectionHeading {
+  justify-content: space-between;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  color: var(--muted);
+  background: var(--secondary);
+  border-radius: 999px;
+  font-size: 0.76rem;
+}
+
+.badgeSuccess {
+  color: var(--success);
+}
+
+.badgeAccent {
+  color: var(--accent);
+}
+
+.cardLink {
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.mainColumn,
+.sideColumn {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.panel h2,
+.panel h3 {
+  margin: 0 0 12px;
+}
+
+.panel p {
+  line-height: 1.65;
+}
+
+.lessonList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+}
+
+.lessonLink {
+  display: inline-flex;
+  padding: 7px 10px;
+  color: var(--accent);
+  background: var(--secondary);
+  border-radius: var(--radius-s);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.hint {
+  padding: 12px;
+  background: var(--secondary);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-s);
+}
+
+.editor {
+  display: block;
+  width: 100%;
+  min-height: 310px;
+  padding: 14px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  tab-size: 2;
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+}
+
+.previewFrame {
+  display: block;
+  width: 100%;
+  min-height: 280px;
+  background: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+}
+
+.resultList {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.resultItem {
+  display: grid;
+  gap: 4px;
+  padding: 11px 12px;
+  background: var(--secondary);
+  border-radius: var(--radius-s);
+}
+
+.passed {
+  border-left: 3px solid var(--success);
+}
+
+.failed {
+  border-left: 3px solid var(--danger);
+}
+
+.errorText {
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.successText {
+  color: var(--success);
+}
+
+.solution {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.empty {
+  padding: 30px 18px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-m);
+}
+
+.progressTrack {
+  height: 8px;
+  overflow: hidden;
+  background: var(--secondary);
+  border-radius: 999px;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--success);
+  border-radius: inherit;
+}
+
+.backLink {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--accent);
+}
+
+.editorLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 650;
+}
+
+.notice {
+  padding: 12px;
+  color: var(--muted);
+  background: var(--secondary);
+  border-radius: var(--radius-s);
+}
+
+.search:focus-visible,
+.select:focus-visible,
+.button:focus-visible,
+.secondaryButton:focus-visible,
+.filterButton:focus-visible,
+.editor:focus-visible,
+.cardLink:focus-visible,
+.lessonLink:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .search {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,270 @@
+import type { Lesson } from "@/types";
+
+export const week06: Lesson[] = [
+  {
+    day: 36, week: 6, title: "DOM",
+    goal: "Научиться находить элементы страницы и менять их содержимое, классы и атрибуты из JavaScript.",
+    theory: [
+      "DOM (Document Object Model, объектная модель документа) — дерево объектов, которое браузер строит из HTML. Каждый тег становится узлом дерева, а JavaScript может читать и менять это дерево, и страница обновляется сразу. Точка входа — глобальный объект document.",
+      "Поиск элементов: document.querySelector(\"селектор\") возвращает первый подходящий элемент или null, document.querySelectorAll(\"селектор\") возвращает все подходящие (коллекцию NodeList, её можно перебирать через forEach и for…of). Работает любой CSS-селектор: \".card\", \"#title\", \"nav a\". Также есть getElementById(\"id\").",
+      "Изменение содержимого: textContent задаёт чистый текст и безопасен, innerHTML разбирает строку как HTML, поэтому вставка в него пользовательских данных открывает дорогу XSS-атакам: для данных пользователя всегда используйте textContent. Классы меняют через classList: add, remove, toggle, contains. Атрибуты: setAttribute, getAttribute, а для data-атрибутов свойство dataset (data-id доступен как element.dataset.id).",
+      "Создание элементов: const li = document.createElement(\"li\"); li.textContent = \"Пункт\"; list.append(li). Удаление: element.remove(). Скрипт должен выполняться после того, как нужные элементы появились на странице: подключайте его с атрибутом defer или в конце <body>.",
+    ],
+    newTerms: [
+      { en: "DOM", ru: "объектная модель документа", def: "Дерево объектов, представляющее HTML-страницу." },
+      { en: "querySelector", ru: "поиск по селектору", def: "Метод, возвращающий первый элемент, подходящий под CSS-селектор." },
+      { en: "classList", ru: "список классов", def: "Свойство для добавления, удаления и переключения классов." },
+      { en: "XSS", ru: "межсайтовый скриптинг", def: "Атака, при которой в страницу внедряется вредоносный код." },
+    ],
+    examples: [{
+      title: "Поиск, изменение и создание элементов", language: "javascript",
+      code: `// HTML: <h1 id="title">Привет</h1>  <ul id="list"></ul>  <button class="btn">Нажми</button>\n\nconst title = document.querySelector("#title");\ntitle.textContent = "Привет, DEVPATH!";\ntitle.classList.add("accent");\n\nconst list = document.querySelector("#list");\nconst items = ["HTML", "CSS", "JavaScript"];\n\nfor (const text of items) {\n  const li = document.createElement("li");\n  li.textContent = text;\n  list.append(li);\n}\n\nconst buttons = document.querySelectorAll(".btn");\nbuttons.forEach((btn) => btn.setAttribute("type", "button"));\n\nconsole.log(list.children.length); // 3`,
+      explanation: "querySelector находит заголовок по id, textContent меняет его текст, classList.add добавляет класс. В цикле создаются элементы li, получают текст и вставляются в список методом append. querySelectorAll возвращает все кнопки, и forEach выставляет каждой атрибут type.",
+      result: "Заголовок меняется на «Привет, DEVPATH!», а в списке появляются три пункта: HTML, CSS, JavaScript.",
+    }],
+    commonMistakes: [
+      "Запускать скрипт до появления элементов: querySelector вернёт null и последует ошибка.",
+      "Вставлять пользовательский текст через innerHTML (уязвимость XSS).",
+      "Ожидать, что querySelectorAll возвращает настоящий массив: map и filter у него нет (нужно Array.from).",
+      "Забывать точку у класса или решётку у id в селекторе.",
+      "Перерисовывать список через innerHTML в цикле: это медленно и теряет обработчики.",
+    ],
+    practice: [
+      "Создайте страницу с пустым списком и заполните его из массива строк при помощи createElement.",
+      "Добавьте кнопку, которая при загрузке страницы меняет цвет фона через добавление класса к <body>.",
+    ],
+    selfCheck: ["Что такое DOM?", "Чем textContent отличается от innerHTML?", "Что вернёт querySelector, если элемент не найден?"],
+    interview: [{
+      id: "js-dom", en: "What is the DOM?", ru: "Что такое DOM?", level: "intern",
+      answer: "DOM — это объектная модель документа: браузер превращает HTML в дерево объектов, и JavaScript может находить узлы, менять их содержимое, атрибуты и стили, добавлять и удалять элементы. Изменения в DOM сразу отражаются на странице.",
+      example: `document.querySelector("h1").textContent = "Новый заголовок";`, followUps: ["Чем HTML отличается от DOM?", "Почему innerHTML небезопасен с пользовательскими данными?"],
+    }],
+  },
+  {
+    day: 37, week: 6, title: "События",
+    goal: "Понять, как браузер сообщает о действиях пользователя, и научиться пользоваться объектом события.",
+    theory: [
+      "Событие (event) — сигнал о том, что что-то произошло: клик, ввод текста, нажатие клавиши, отправка формы, загрузка страницы. Часто используемые: click, input (меняется значение поля), change, submit, keydown, mouseover, focus, blur, DOMContentLoaded.",
+      "Обработчик получает объект события. Полезные свойства: event.target (элемент, на котором событие произошло), event.currentTarget (элемент, к которому прикреплён обработчик), event.type, а для клавиатуры event.key. Метод event.preventDefault() отменяет стандартное поведение браузера: например, переход по ссылке или отправку формы.",
+      "Всплытие (bubbling): после срабатывания на элементе событие поднимается вверх по родителям. Поэтому клик по кнопке внутри карточки сработает и на карточке, и выше. Остановить всплытие можно через event.stopPropagation(), но применять его стоит редко: оно ломает чужие обработчики.",
+      "Благодаря всплытию работает делегирование событий (event delegation): один обработчик на родителе вместо множества на дочерних элементах. Он также работает для элементов, добавленных позже.",
+    ],
+    newTerms: [
+      { en: "Event", ru: "событие", def: "Сигнал о действии пользователя или браузера." },
+      { en: "Event object", ru: "объект события", def: "Объект с информацией о событии, передаваемый обработчику." },
+      { en: "Bubbling", ru: "всплытие", def: "Подъём события от элемента к его родителям." },
+      { en: "Event delegation", ru: "делегирование событий", def: "Один обработчик на родителе для множества дочерних элементов." },
+    ],
+    examples: [{
+      title: "Объект события и всплытие", language: "javascript",
+      code: `// HTML: <ul id="menu"><li data-page="home">Главная</li><li data-page="about">О нас</li></ul>\n\nconst menu = document.querySelector("#menu");\n\nmenu.addEventListener("click", (event) => {\n  const item = event.target.closest("li");\n  if (!item) return;\n  console.log("Открыть страницу:", item.dataset.page);\n});\n\ndocument.addEventListener("keydown", (event) => {\n  if (event.key === "Escape") {\n    console.log("Закрыть окно");\n  }\n});`,
+      explanation: "Один обработчик стоит на списке и ловит клики всплывшие от любого li. closest(\"li\") находит нужный пункт, даже если клик пришёлся на вложенный элемент, а dataset.page даёт значение data-page. Если клик пришёлся мимо пунктов, функция завершается. Второй обработчик реагирует на клавишу Escape.",
+      result: "Клик по «О нас» выведет «Открыть страницу: about». Нажатие Escape выведет «Закрыть окно».",
+    }],
+    commonMistakes: [
+      "Путать event.target и event.currentTarget.",
+      "Навешивать обработчик на каждый элемент списка вместо одного на родителе.",
+      "Забывать preventDefault() для форм и ссылок, когда нужно своё поведение.",
+      "Злоупотреблять stopPropagation().",
+      "Использовать event.keyCode: устарело, используйте event.key.",
+    ],
+    practice: [
+      "Сделайте список задач, где клик по пункту зачёркивает его (через делегирование на родителе).",
+      "Выведите в консоль название клавиши при каждом нажатии в текстовом поле.",
+    ],
+    selfCheck: ["Что такое всплытие?", "Чем target отличается от currentTarget?", "Для чего нужен preventDefault()?"],
+    interview: [{
+      id: "js-event-delegation", en: "What is event delegation?", ru: "Что такое делегирование событий?", level: "junior",
+      answer: "Это приём, при котором один обработчик вешается на родительский элемент вместо множества обработчиков на дочерних. Он опирается на всплытие: событие дочернего элемента поднимается к родителю, где по event.target определяется, какой именно элемент сработал. Приём экономит память и работает для динамически добавленных элементов.",
+      example: `list.addEventListener("click", (e) => {\n  const li = e.target.closest("li");\n});`, followUps: ["Что такое всплытие?", "Как остановить всплытие и когда это нужно?"],
+    }],
+  },
+  {
+    day: 38, week: 6, title: "Event Listener",
+    goal: "Научиться правильно подключать и отключать обработчики через addEventListener.",
+    theory: [
+      "Метод addEventListener(тип, обработчик, параметры) подключает обработчик к элементу. К одному событию можно подключить несколько обработчиков, и они сработают в порядке подключения. Это основной способ: он лучше устаревших on-свойств (element.onclick = …), которые позволяют хранить только один обработчик, и атрибутов onclick=\"…\" в HTML, которые смешивают разметку с кодом.",
+      "Чтобы удалить обработчик, используют removeEventListener с теми же типом и той же функцией. Анонимная функция при этом не подойдёт: удалить можно только обработчик, на который у вас есть ссылка (переменная). Параметр { once: true } автоматически отключает обработчик после первого срабатывания.",
+      "Если на странице есть динамически создаваемые элементы, обработчик нужно либо навешивать после создания, либо использовать делегирование. Для событий, связанных с загрузкой страницы, применяют DOMContentLoaded: он срабатывает, когда HTML загружен и DOM построен (без ожидания картинок).",
+      "Обычная функция внутри обработчика получает this, указывающий на элемент, а у стрелочной this берётся из внешней области. Чтобы не путаться, используйте event.currentTarget.",
+    ],
+    newTerms: [
+      { en: "addEventListener", ru: "добавить слушатель события", def: "Метод подключения обработчика к событию элемента." },
+      { en: "Handler", ru: "обработчик", def: "Функция, вызываемая при наступлении события." },
+      { en: "DOMContentLoaded", ru: "DOM загружен", def: "Событие готовности DOM без ожидания картинок и стилей." },
+    ],
+    examples: [{
+      title: "Подключение и отключение обработчиков", language: "javascript",
+      code: `const button = document.querySelector("#btn");\nlet clicks = 0;\n\nfunction onClick() {\n  clicks += 1;\n  console.log("Клик №" + clicks);\n  if (clicks === 3) {\n    button.removeEventListener("click", onClick);\n    console.log("Обработчик отключён");\n  }\n}\n\nbutton.addEventListener("click", onClick);\nbutton.addEventListener("click", () => console.log("Второй обработчик"));\nbutton.addEventListener("click", () => console.log("Один раз"), { once: true });\n\ndocument.addEventListener("DOMContentLoaded", () => {\n  console.log("DOM готов");\n});`,
+      explanation: "onClick — именованная функция, поэтому её можно отключить через removeEventListener. Второй обработчик анонимный и остаётся. Третий срабатывает один раз благодаря once: true. DOMContentLoaded сообщает, когда DOM готов к работе.",
+      result: "При первом клике: Клик №1, Второй обработчик, Один раз. После третьего клика выводится «Обработчик отключён» и дальше счётчик не растёт.",
+    }],
+    commonMistakes: [
+      "Передавать вызов вместо функции: addEventListener(\"click\", onClick()) вызовет её сразу.",
+      "Пытаться удалить анонимный обработчик: ссылки на него нет.",
+      "Добавлять обработчик несколько раз при каждой перерисовке: события срабатывают многократно.",
+      "Использовать атрибут onclick в HTML.",
+      "Искать элемент до загрузки DOM и получать null.",
+    ],
+    practice: [
+      "Сделайте кнопку-счётчик, которая отключается после десятого нажатия.",
+      "Подключите два разных обработчика к одному событию и проверьте порядок их выполнения.",
+    ],
+    selfCheck: ["Чем addEventListener лучше onclick?", "Как удалить обработчик?", "Что делает { once: true }?"],
+    interview: [{
+      id: "js-addeventlistener", en: "How do you add and remove event listeners?", ru: "Как добавить и удалить обработчик события?", level: "intern",
+      answer: "Через addEventListener(тип, функция) и removeEventListener(тип, та же функция). Для удаления нужна ссылка на ту же функцию, анонимные функции удалить нельзя. К одному событию можно подключить несколько обработчиков. Параметр { once: true } отключит обработчик после первого срабатывания.",
+      example: `btn.addEventListener("click", handler);\nbtn.removeEventListener("click", handler);`, followUps: ["Почему не стоит использовать атрибут onclick?", "Что делает DOMContentLoaded?"],
+    }],
+  },
+  {
+    day: 39, week: 6, title: "Формы",
+    goal: "Научиться перехватывать отправку формы, читать значения полей и показывать результат без перезагрузки страницы.",
+    theory: [
+      "Форма при отправке по умолчанию перезагружает страницу. Чтобы обработать данные в JavaScript, подписываются на событие submit самой формы (а не на click по кнопке: так работает и отправка по Enter) и вызывают event.preventDefault().",
+      "Значение текстового поля хранится в свойстве value, у флажка и переключателя в свойстве checked. Событие input срабатывает при каждом изменении поля (удобно для поиска и подсказок), а change при завершении ввода. Простой способ собрать все данные формы: const data = new FormData(form), затем Object.fromEntries(data) превращает их в объект. Ключами становятся значения атрибутов name, поэтому у полей они обязательны.",
+      "Встроенную проверку браузера можно использовать из кода: form.checkValidity() возвращает true, если все поля проходят правила required, minlength, type=\"email\" и других. Введённые пользователем строки стоит очищать от пробелов по краям через trim(). Любую проверку нужно дублировать на сервере: проверка в браузере защищает только удобство пользователя.",
+    ],
+    newTerms: [
+      { en: "submit event", ru: "событие отправки", def: "Событие формы при отправке." },
+      { en: "FormData", ru: "данные формы", def: "Объект, собирающий значения полей формы." },
+      { en: "preventDefault", ru: "отмена действия по умолчанию", def: "Метод события, отключающий стандартное поведение браузера." },
+    ],
+    examples: [{
+      title: "Обработка формы без перезагрузки", language: "javascript",
+      code: `// HTML: <form id="signup"><input name="email" type="email" required>\n//       <input name="name" required><button>Отправить</button></form>\n//       <p id="message"></p>\n\nconst form = document.querySelector("#signup");\nconst message = document.querySelector("#message");\n\nform.addEventListener("submit", (event) => {\n  event.preventDefault();\n\n  if (!form.checkValidity()) {\n    message.textContent = "Проверьте поля формы";\n    return;\n  }\n\n  const data = Object.fromEntries(new FormData(form));\n  data.name = data.name.trim();\n\n  console.log(data);\n  message.textContent = "Спасибо, " + data.name + "!";\n  form.reset();\n});`,
+      explanation: "preventDefault останавливает перезагрузку страницы. checkValidity проверяет правила HTML (required, type=email). FormData собирает поля по их атрибутам name, а Object.fromEntries превращает данные в объект. После показа сообщения форма очищается методом reset().",
+      result: "При пустом поле: «Проверьте поля формы». При корректных данных в консоль выводится объект { email, name } и показывается «Спасибо, …!» без перезагрузки.",
+    }],
+    commonMistakes: [
+      "Слушать click на кнопке вместо submit на форме.",
+      "Забывать preventDefault: страница перезагружается и данные теряются.",
+      "Не задавать name у полей: FormData их не увидит.",
+      "Читать значение числового поля и забывать, что value всегда строка.",
+      "Доверять только проверке в браузере.",
+    ],
+    practice: [
+      "Сделайте форму калькулятора из двух чисел и выбора операции. Покажите результат под формой без перезагрузки.",
+      "Добавьте поле поиска, которое при каждом вводе (событие input) выводит в консоль текущий запрос.",
+    ],
+    selfCheck: ["Почему лучше слушать submit, а не click?", "Что делает FormData?", "Какого типа значение возвращает value?"],
+    interview: [{
+      id: "js-form-submit", en: "How do you handle form submission with JavaScript?", ru: "Как обработать отправку формы средствами JavaScript?", level: "junior",
+      answer: "Подписаться на событие submit формы, вызвать event.preventDefault(), чтобы страница не перезагружалась, затем прочитать значения (через свойства value полей или new FormData(form)), проверить их и обработать: показать результат или отправить на сервер через fetch.",
+      example: `form.addEventListener("submit", (e) => {\n  e.preventDefault();\n  const data = Object.fromEntries(new FormData(form));\n});`, followUps: ["Чем событие input отличается от change?", "Почему нужна проверка на сервере?"],
+    }],
+  },
+  {
+    day: 40, week: 6, title: "LocalStorage",
+    goal: "Научиться сохранять данные в браузере так, чтобы они не исчезали после перезагрузки страницы.",
+    theory: [
+      "LocalStorage — простое хранилище «ключ: значение» в браузере. Данные остаются после закрытия вкладки и перезагрузки страницы и привязаны к адресу сайта (протокол, домен и порт): на localhost:3000 и localhost:3001 хранилища разные. Объём около 5 МБ. sessionStorage работает так же, но данные удаляются при закрытии вкладки.",
+      "Методы: localStorage.setItem(\"key\", \"value\"), getItem(\"key\") (вернёт null, если ключа нет), removeItem(\"key\"), clear() (удаляет всё). Хранятся только строки: число 5 превратится в \"5\", а объект в \"[object Object]\". Для объектов и массивов используют JSON.stringify при записи и JSON.parse при чтении.",
+      "Хранилище синхронное (блокирует страницу на время операции) и доступно любому скрипту на странице, поэтому не хранить там пароли, токены доступа и другие секреты. Операции могут завершиться ошибкой (хранилище заполнено, приватный режим), поэтому запись и чтение оборачивают в try/catch. Этот сайт, DEVPATH, сохраняет ваш прогресс именно таким образом.",
+    ],
+    newTerms: [
+      { en: "localStorage", ru: "локальное хранилище", def: "Постоянное хранилище пар «ключ: строка» в браузере." },
+      { en: "sessionStorage", ru: "хранилище сессии", def: "Хранилище, очищаемое при закрытии вкладки." },
+      { en: "Persistence", ru: "персистентность", def: "Сохранение данных между запусками." },
+    ],
+    examples: [{
+      title: "Сохранение списка задач", language: "javascript",
+      code: `const KEY = "todos";\n\nfunction loadTodos() {\n  try {\n    const raw = localStorage.getItem(KEY);\n    return raw ? JSON.parse(raw) : [];\n  } catch {\n    return [];\n  }\n}\n\nfunction saveTodos(todos) {\n  try {\n    localStorage.setItem(KEY, JSON.stringify(todos));\n  } catch {\n    console.error("Не удалось сохранить данные");\n  }\n}\n\nconst todos = loadTodos();\ntodos.push({ id: Date.now(), text: "Выучить localStorage", done: false });\nsaveTodos(todos);\n\nconsole.log(localStorage.getItem(KEY)); // строка JSON`,
+      explanation: "Список задач хранится как JSON-строка под ключом «todos». При чтении, если ключа нет, getItem вернёт null и функция вернёт пустой массив. Оба обращения к хранилищу обёрнуты в try/catch на случай ошибок. После перезагрузки страницы loadTodos вернёт сохранённый список.",
+      result: "В DevTools на вкладке Application → Local Storage виден ключ todos со строкой JSON. После обновления страницы данные остаются.",
+    }],
+    commonMistakes: [
+      "Записывать объект без JSON.stringify: сохранится «[object Object]».",
+      "Читать данные без JSON.parse и работать со строкой вместо объекта.",
+      "Не учитывать, что getItem возвращает null при отсутствии ключа.",
+      "Хранить пароли и токены в localStorage.",
+      "Не оборачивать JSON.parse в try/catch: повреждённые данные ломают скрипт.",
+    ],
+    practice: [
+      "Сделайте поле ввода, значение которого сохраняется в localStorage и подставляется при следующем открытии страницы.",
+      "Расширьте список задач: добавление, отметка выполненной и удаление с сохранением после каждого действия.",
+    ],
+    selfCheck: ["Какие типы данных хранит localStorage?", "Чем он отличается от sessionStorage?", "Почему там нельзя хранить пароли?"],
+    interview: [{
+      id: "js-localstorage", en: "What is localStorage and what are its limitations?", ru: "Что такое localStorage и каковы его ограничения?", level: "junior",
+      answer: "Это браузерное хранилище пар «ключ: строка», данные которого сохраняются между сессиями. Ограничения: около 5 МБ, только строки (объекты нужно сериализовать через JSON), синхронный API, доступ из любого скрипта на странице (небезопасно для секретов), данные привязаны к источнику (протокол, домен, порт) и могут быть очищены пользователем.",
+      example: `localStorage.setItem("user", JSON.stringify({ name: "Аня" }));\nJSON.parse(localStorage.getItem("user"));`, followUps: ["Чем отличается sessionStorage?", "Что вернёт getItem для несуществующего ключа?"],
+    }],
+  },
+  {
+    day: 41, week: 6, title: "JSON",
+    goal: "Понять формат JSON, правила его записи и безопасную работу через stringify и parse.",
+    theory: [
+      "JSON (JavaScript Object Notation) — текстовый формат обмена данными. Он выглядит как объект JavaScript, но это строка, и правила жёстче: ключи и строки только в двойных кавычках, запрещены комментарии и запятая после последнего элемента, значениями могут быть строки, числа, true, false, null, массивы и объекты. Функции, undefined и символы в JSON не попадают.",
+      "JSON.stringify(value) превращает значение в строку JSON, JSON.parse(string) превращает строку обратно в значение. Третий параметр stringify задаёт отступы для читаемости: JSON.stringify(obj, null, 2). Свойства со значениями undefined и функциями пропускаются, а даты (Date) превращаются в строки, поэтому после parse остаются строками.",
+      "JSON.parse выбрасывает ошибку SyntaxError на некорректной строке, поэтому разбор данных из внешнего источника (сервер, файл, localStorage) оборачивают в try/catch. Приём «JSON.parse(JSON.stringify(obj))» создаёт копию объекта, но теряет даты, функции и undefined: для глубокого копирования надёжнее structuredClone.",
+    ],
+    newTerms: [
+      { en: "JSON", ru: "формат обмена данными", def: "Текстовый формат записи структурированных данных." },
+      { en: "Serialization", ru: "сериализация", def: "Преобразование данных в строку для хранения или передачи." },
+      { en: "Parsing", ru: "разбор", def: "Преобразование строки в структуру данных." },
+    ],
+    examples: [{
+      title: "stringify и parse", language: "javascript",
+      code: `const user = {\n  name: "Аня",\n  age: 20,\n  skills: ["HTML", "CSS"],\n  greet() { return "Привет"; },   // функция не попадёт в JSON\n  nickname: undefined,             // undefined тоже не попадёт\n};\n\nconst json = JSON.stringify(user);\nconsole.log(json); // {"name":"Аня","age":20,"skills":["HTML","CSS"]}\n\nconst back = JSON.parse(json);\nconsole.log(back.skills[1]); // "CSS"\n\nconsole.log(JSON.stringify(user, null, 2)); // красивый вывод с отступами\n\ntry {\n  JSON.parse("{name: 'Аня'}"); // неверный JSON\n} catch (error) {\n  console.log("Ошибка разбора:", error.name); // SyntaxError\n}`,
+      explanation: "stringify превращает объект в строку и пропускает метод и undefined. parse возвращает обычный объект, из которого можно читать поля. Строка со свойствами без кавычек и одинарными кавычками не является корректным JSON, поэтому parse выбрасывает SyntaxError, который перехвачен в try/catch.",
+      result: "Выводятся: строка JSON, CSS, форматированный JSON с отступами, Ошибка разбора: SyntaxError.",
+    }],
+    commonMistakes: [
+      "Писать JSON с одинарными кавычками или без кавычек у ключей.",
+      "Оставлять запятую после последнего элемента или комментарии в JSON.",
+      "Не оборачивать JSON.parse в try/catch.",
+      "Ожидать, что даты и функции переживут stringify и parse.",
+      "Путать JSON (строка) и объект JavaScript.",
+    ],
+    practice: [
+      "Преобразуйте объект с вложенным массивом в JSON, затем обратно, и убедитесь, что данные совпадают.",
+      "Напишите функцию safeParse(text, fallback), возвращающую fallback при ошибке разбора.",
+    ],
+    selfCheck: ["Чем JSON отличается от объекта JavaScript?", "Что не попадает в JSON при stringify?", "Что выбросит parse на неверной строке?"],
+    interview: [{
+      id: "js-json", en: "What is JSON and how do you work with it in JavaScript?", ru: "Что такое JSON и как с ним работать в JavaScript?", level: "intern",
+      answer: "JSON — текстовый формат обмена данными, похожий на объект JavaScript, но с жёсткими правилами: двойные кавычки, без комментариев и функций. JSON.stringify превращает значение в строку, JSON.parse возвращает значение из строки. Разбор внешних данных оборачивают в try/catch, поскольку parse выбрасывает SyntaxError на неверном формате.",
+      example: `JSON.stringify({ a: 1 }); // '{"a":1}'\nJSON.parse('{"a":1}');    // { a: 1 }`, followUps: ["Какие данные не сохраняются при stringify?", "Для чего используют JSON?"],
+    }],
+  },
+  {
+    day: 42, week: 6, title: "Fetch API",
+    goal: "Научиться запрашивать данные с сервера через fetch и корректно обрабатывать ответ и ошибки.",
+    theory: [
+      "Fetch API — встроенный способ отправлять HTTP-запросы из браузера. Вызов fetch(url) возвращает Promise (обещание), которое выполнится ответом сервера. Подробно промисы и async/await мы изучим в неделе 7, сейчас используем запись с await внутри async-функции: она читается как обычный последовательный код.",
+      "Ответ (Response) содержит статус и тело. Свойство response.ok равно true, если код ответа от 200 до 299. Тело читается методами response.json() (разобрать JSON) или response.text(); они тоже возвращают Promise, поэтому перед ними пишут await.",
+      "Важная особенность: fetch считает ошибкой только сетевой сбой (нет интернета). Ответы 404 или 500 не приводят к ошибке автоматически: их нужно ловить самому через проверку response.ok. Поэтому правильный шаблон: await fetch, проверить response.ok, await response.json(), всё это в try/catch.",
+      "Для отправки данных указывают метод и тело: fetch(url, { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(data) }). Хорошая практика — показывать пользователю состояния «загрузка», «ошибка» и «данные».",
+    ],
+    newTerms: [
+      { en: "Fetch API", ru: "API для запросов", def: "Встроенный интерфейс браузера для HTTP-запросов." },
+      { en: "Response", ru: "ответ сервера", def: "Объект с кодом статуса, заголовками и телом ответа." },
+      { en: "Promise", ru: "обещание", def: "Объект, представляющий результат, который будет получен позже." },
+      { en: "Status code", ru: "код состояния", def: "Число, сообщающее результат запроса: 200, 404, 500 и т. д." },
+    ],
+    examples: [{
+      title: "Загрузка и отправка данных", language: "javascript",
+      code: `async function loadPost(id) {\n  try {\n    const response = await fetch("https://jsonplaceholder.typicode.com/posts/" + id);\n\n    if (!response.ok) {\n      throw new Error("Ошибка сервера: " + response.status);\n    }\n\n    const post = await response.json();\n    console.log(post.title);\n  } catch (error) {\n    console.error("Не удалось загрузить:", error.message);\n  }\n}\n\nloadPost(1);\n\nasync function createPost(data) {\n  const response = await fetch("https://jsonplaceholder.typicode.com/posts", {\n    method: "POST",\n    headers: { "Content-Type": "application/json" },\n    body: JSON.stringify(data),\n  });\n  return response.json();\n}`,
+      explanation: "fetch отправляет GET-запрос к тестовому открытому API. Проверка response.ok нужна, потому что код 404 не вызывает ошибку сам по себе. Ответ разбирается через response.json(). Любая ошибка (сеть или наш throw) попадает в catch. Функция createPost показывает, как отправить JSON методом POST.",
+      result: "В консоли выводится заголовок поста с номером 1. При отсутствии сети или неверном адресе выводится сообщение об ошибке.",
+    }],
+    commonMistakes: [
+      "Думать, что fetch выбросит ошибку на 404 или 500: проверяйте response.ok.",
+      "Забывать await перед response.json(): вместо данных получится Promise.",
+      "Забывать заголовок Content-Type и JSON.stringify при отправке JSON.",
+      "Не показывать пользователю состояния загрузки и ошибки.",
+      "Запрашивать данные с другого домена без разрешения сервера (CORS): браузер блокирует ответ.",
+    ],
+    practice: [
+      "Загрузите список из 10 постов с jsonplaceholder.typicode.com/posts?_limit=10 и выведите их заголовки в список на странице.",
+      "Добавьте сообщение «Загрузка…» на время запроса и сообщение об ошибке, если запрос не удался.",
+    ],
+    selfCheck: ["Что возвращает fetch?", "Почему нужно проверять response.ok?", "Как отправить JSON на сервер?"],
+    interview: [{
+      id: "js-fetch", en: "How does fetch handle errors?", ru: "Как fetch обрабатывает ошибки?", level: "junior",
+      answer: "fetch отклоняет Promise только при сетевой ошибке. Ответы с кодами 4xx и 5xx считаются успешным получением ответа, поэтому нужно самостоятельно проверять response.ok (или response.status) и выбрасывать ошибку. Весь запрос обычно оборачивают в try/catch.",
+      example: `const res = await fetch(url);\nif (!res.ok) throw new Error(res.status);\nconst data = await res.json();`, followUps: ["Что такое CORS?", "Как отправить POST-запрос с JSON?"],
+    }],
+  },
+];

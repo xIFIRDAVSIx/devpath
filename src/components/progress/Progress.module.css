@@ -1,0 +1,692 @@
+.page {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--text);
+}
+
+.pageHeader,
+.summaryHeader,
+.sectionHeading,
+.weekTopline,
+.metricTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.pageHeader {
+  align-items: flex-end;
+  margin-bottom: 2px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.55rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+
+.lead {
+  max-width: 650px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .96rem;
+}
+
+.headerBadge {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  font-size: .8rem;
+}
+
+.headerBadge span {
+  margin-right: 5px;
+  color: var(--accent);
+}
+
+.summaryCard,
+.panel,
+.metricCard,
+.welcomeCard {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+}
+
+.summaryCard {
+  padding: clamp(18px, 3vw, 27px);
+}
+
+.summaryHeader {
+  margin-bottom: 20px;
+}
+
+.summaryHeader h2,
+.sectionHeading h2 {
+  margin: 0;
+  font-size: 1.16rem;
+  letter-spacing: -.025em;
+}
+
+.bigPercent {
+  color: var(--accent);
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.summaryFact {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+}
+
+.factIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  color: var(--accent);
+  background: var(--surface);
+  border-radius: 11px;
+  font-size: 1.1rem;
+}
+
+.summaryFact div,
+.weekName {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summaryFact strong {
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryFact div span {
+  color: var(--muted);
+  font-size: .74rem;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(330px, .85fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.sideColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel {
+  padding: clamp(16px, 2vw, 22px);
+}
+
+.sectionHeading {
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.sectionHeading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.weekList {
+  display: flex;
+  flex-direction: column;
+}
+
+.weekRow {
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+
+.weekRow:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.weekTopline {
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.weekNameWrap {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.weekNumber {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-size: .78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekNumberDone {
+  color: var(--bg);
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.weekName h3 {
+  margin: 0;
+  overflow: hidden;
+  font-size: .9rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weekName span {
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.weekMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  font-size: .75rem;
+  text-align: right;
+}
+
+.weekMeta strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.textLink,
+.lessonLink {
+  color: var(--accent);
+  font-size: .77rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.textLink:hover,
+.lessonLink:hover,
+.startLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.textLink:focus-visible,
+.lessonLink:focus-visible,
+.startLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.chartScroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--border) transparent;
+}
+
+.barChart {
+  min-width: 500px;
+  height: 205px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(28px, 1fr));
+  align-items: end;
+  gap: 8px;
+  padding: 6px 2px 0;
+}
+
+.barColumn {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.barValue {
+  min-height: 14px;
+  color: var(--muted);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
+  width: min(100%, 24px);
+  height: 136px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px 8px 5px 5px;
+}
+
+.bar {
+  width: 100%;
+  min-height: 3px;
+  background: var(--accent);
+  border-radius: 6px 6px 2px 2px;
+  transition: height .25s ease;
+}
+
+.barLabel {
+  color: var(--muted);
+  font-size: .62rem;
+  white-space: nowrap;
+}
+
+.metricsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.metricsSection .sectionHeading {
+  margin: 0;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metricCard {
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.metricTopline {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.metricGlyph {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 6px;
+  color: var(--accent);
+  background: var(--secondary);
+  border-radius: 9px;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.metricValue {
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricDescription {
+  color: var(--text);
+  font-size: .8rem;
+}
+
+.metricDetail {
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
+.emptyInline {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background: var(--secondary);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-m);
+}
+
+.emptyMark {
+  width: 33px;
+  height: 33px;
+  flex: 0 0 33px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--surface);
+  border-radius: 10px;
+}
+
+.emptyInline strong {
+  font-size: .86rem;
+}
+
+.emptyInline p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.recommendationList {
+  display: flex;
+  flex-direction: column;
+}
+
+.recommendation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
+}
+
+.recommendation:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.recommendationInfo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.recommendationInfo strong {
+  font-size: .88rem;
+}
+
+.recommendationType {
+  color: var(--accent);
+  font-size: .61rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.recommendationLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.lessonLink {
+  padding: 5px 8px;
+  background: var(--secondary);
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.welcomeCard {
+  padding: 19px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+}
+
+.welcomeIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--secondary);
+  border-radius: 13px;
+  font-size: 1.3rem;
+}
+
+.welcomeCard h2 {
+  margin: 0 0 4px;
+  font-size: .98rem;
+}
+
+.welcomeCard p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+.startLink {
+  color: var(--accent);
+  font-size: .82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.skeletonHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.skeletonHeader span,
+.skeletonHero,
+.skeletonGrid span,
+.skeletonPanel {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  animation: pulse 1.25s ease-in-out infinite alternate;
+}
+
+.skeletonHeader span:first-child {
+  width: min(360px, 55%);
+  height: 62px;
+}
+
+.skeletonHeader span:last-child {
+  width: 130px;
+  height: 38px;
+}
+
+.skeletonHero {
+  height: 190px;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.skeletonGrid span {
+  height: 126px;
+}
+
+.skeletonPanel {
+  height: 330px;
+}
+
+@keyframes pulse {
+  from {
+    opacity: .55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1100px) {
+  .mainGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sideColumn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 17px 14px 30px;
+    gap: 15px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .summaryFacts {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryFact {
+    padding: 11px;
+  }
+
+  .sideColumn {
+    display: flex;
+  }
+
+  .weekTopline {
+    align-items: flex-start;
+  }
+
+  .weekMeta {
+    max-width: 45%;
+  }
+
+  .weekName h3 {
+    white-space: normal;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .metricCard {
+    padding: 13px;
+  }
+
+  .metricValue {
+    font-size: 1.3rem;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .recommendation {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recommendationLinks {
+    justify-content: flex-start;
+  }
+
+  .welcomeCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .startLink {
+    grid-column: 2;
+  }
+
+  .skeletonGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 390px) {
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .weekTopline {
+    flex-direction: column;
+  }
+
+  .weekMeta {
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bar,
+  .skeletonHeader span,
+  .skeletonHero,
+  .skeletonGrid span,
+  .skeletonPanel {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,18 @@
+:root {
+  --bg: #0B0D12;
+  --surface: #141821;
+  --secondary: #1C2230;
+  --accent: #F5A623;
+  --text: #F5F5F5;
+  --muted: #9299A8;
+  --border: #262d3d;
+  --success: #4ade80;
+  --danger: #f87171;
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 68px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}

@@ -1,0 +1,598 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+  padding: 28px 32px 48px;
+  color: var(--text);
+}
+
+.pageHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.8fr);
+  align-items: end;
+  gap: 28px;
+}
+
+.headingCopy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.headingCopy h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.3vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.pageDescription {
+  max-width: 720px;
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.progressPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.progressTopline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.progressTopline span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressTopline strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.searchBox:focus-within {
+  border-color: var(--accent);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.searchBox input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.searchBox input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearSearch {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--secondary);
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filterHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.filterHint {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filterChip,
+.favoriteFilter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.filterChip:hover,
+.favoriteFilter:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filterChipActive {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.filterChipActive:hover {
+  color: var(--bg);
+}
+
+.secondaryFilters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.favoriteFilterActive {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.resultsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.resultsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+}
+
+.resultsHeader h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.resultsHeader p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sortNote {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.termGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.termCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.termCard:hover {
+  border-color: var(--secondary);
+}
+
+.termCardLearned {
+  border-color: var(--success);
+}
+
+.termCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.termBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.techBadge,
+.dayBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 4px 8px;
+  border-radius: var(--radius-s);
+  background: var(--secondary);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.dayBadge {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.iconButton {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.iconButton:hover,
+.favoriteActive {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.favoriteActive svg {
+  fill: var(--accent);
+}
+
+.termHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.termName {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.termTranslation {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.learnedMark {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--bg);
+}
+
+.termPreview {
+  min-height: 44px;
+  margin: 13px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.termActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.learnButton,
+.detailsButton,
+.lessonLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--secondary);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.learnButton:hover,
+.detailsButton:hover,
+.lessonLink:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.learnButtonDone {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.learnButtonDone:hover {
+  color: var(--success);
+}
+
+.detailsButton {
+  background: transparent;
+}
+
+.termDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 17px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.detailSection h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.detailSection p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.interviewQuestion {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.lessonLink {
+  align-self: flex-start;
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+  padding-left: 0;
+}
+
+.emptyState,
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 240px;
+  padding: 28px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-l);
+  color: var(--muted);
+  text-align: center;
+}
+
+.emptyState h3 {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.resetButton,
+.loadMoreButton {
+  min-height: 38px;
+  padding: 9px 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--secondary);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.resetButton:hover,
+.loadMoreButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.actionError {
+  margin: -10px 0 0;
+  padding: 11px 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-m);
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.page button:focus-visible,
+.page a:focus-visible,
+.page input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+  .page {
+    padding-inline: 24px;
+  }
+
+  .pageHeader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progressPanel {
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    gap: 22px;
+    padding: 22px 18px 36px;
+  }
+
+  .termGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .termPreview {
+    min-height: 0;
+  }
+
+  .controls {
+    padding: 15px;
+  }
+
+  .secondaryFilters {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding-inline: 13px;
+  }
+
+  .termCard {
+    padding: 14px;
+  }
+
+  .termActions {
+    align-items: stretch;
+  }
+
+  .learnButton,
+  .detailsButton {
+    flex: 1 1 auto;
+  }
+
+  .sortNote {
+    display: none;
+  }
+}
