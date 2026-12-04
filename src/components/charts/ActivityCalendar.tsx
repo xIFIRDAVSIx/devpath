@@ -1,4 +1,6 @@
+"use client";
 import type { ActivityEntry } from "@/types";
+import { useI18n } from "@/i18n/I18nProvider";
 import styles from "./ActivityCalendar.module.css";
 
 const WEEKS = 12;
@@ -14,6 +16,7 @@ export function calcStreak(counts: Map<string, number>, todayMs: number): number
 }
 
 export default function ActivityCalendar({ log }: { log: ActivityEntry[] }) {
+  const { t } = useI18n();
   const counts = new Map<string, number>();
   for (const e of log) counts.set(e.date, (counts.get(e.date) ?? 0) + 1);
 
@@ -34,19 +37,19 @@ export default function ActivityCalendar({ log }: { log: ActivityEntry[] }) {
   return (
     <div>
       <div className={styles.scroll}>
-        <div className={styles.grid} role="img" aria-label={`Календарь активности за ${WEEKS} недель. Дней с занятиями: ${activeDays}`}>
+        <div className={styles.grid} role="img" aria-label={t("cal.aria", { weeks: WEEKS, days: activeDays })}>
           {cells.map((c) => c.ms > todayMs
             ? <span key={c.date} className={styles.cell} data-level="future" />
             : <span key={c.date} className={styles.cell} data-level={level(c.count)} data-today={c.ms === todayMs}
-                title={`${c.date}: действий ${c.count}`} />)}
+                title={t("cal.cell", { date: c.date, count: c.count })} />)}
         </div>
       </div>
       <div className={styles.meta}>
-        <span>Серия: <b>{streak}</b> дн.</span>
-        <span>Активных дней за {WEEKS} недель: <b>{activeDays}</b></span>
-        <span className={styles.legend}>Меньше
+        <span>{t("cal.streak", { n: streak })}</span>
+        <span>{t("cal.active", { weeks: WEEKS, n: activeDays })}</span>
+        <span className={styles.legend}>{t("cal.less")}
           {[0, 1, 2, 3].map((l) => <i key={l} className={styles.cell} data-level={l} />)}
-        Больше</span>
+        {t("cal.more")}</span>
       </div>
     </div>
   );

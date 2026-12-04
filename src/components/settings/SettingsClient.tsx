@@ -6,6 +6,7 @@ import { emptyState, SCHEMA_VERSION } from "@/lib/storage/storage";
 import { exportBackup, getStorageInfo, parseBackup } from "@/lib/storage/backup";
 import type { BackupSummary } from "@/types/backup";
 import type { UserState } from "@/types";
+import LanguageSettings from "./LanguageSettings";
 import styles from "./Settings.module.css";
 
 type ImportPreview = {
@@ -284,6 +285,8 @@ export default function SettingsClient() {
           Создавай резервные копии, переноси обучение между устройствами и управляй сохранённым прогрессом.
         </p>
       </header>
+
+      <LanguageSettings />
 
       <section className={styles.panel} aria-labelledby="backup-export-title">
         <div className={styles.panelHeading}>

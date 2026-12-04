@@ -1,14 +1,14 @@
 import { LayoutDashboard, Map, BookOpen, Languages, Code2, Dumbbell, MessagesSquare, ClipboardCheck, BarChart3, Settings } from "lucide-react";
 
 export const NAV = [
-  { href: "/", label: "Главная", icon: LayoutDashboard },
-  { href: "/curriculum", label: "Программа", icon: Map },
-  { href: "/lessons", label: "Уроки", icon: BookOpen },
-  { href: "/dictionary", label: "Словарь", icon: Languages },
-  { href: "/code-library", label: "Библиотека кода", icon: Code2 },
-  { href: "/practice", label: "Практика", icon: Dumbbell },
-  { href: "/interview", label: "Собеседование", icon: MessagesSquare },
-  { href: "/tests", label: "Тесты", icon: ClipboardCheck },
-  { href: "/progress", label: "Прогресс", icon: BarChart3 },
-  { href: "/settings", label: "Настройки", icon: Settings },
+  { href: "/", labelKey: "nav.home", icon: LayoutDashboard },
+  { href: "/curriculum", labelKey: "nav.curriculum", icon: Map },
+  { href: "/lessons", labelKey: "nav.lessons", icon: BookOpen },
+  { href: "/dictionary", labelKey: "nav.dictionary", icon: Languages },
+  { href: "/code-library", labelKey: "nav.codeLibrary", icon: Code2 },
+  { href: "/practice", labelKey: "nav.practice", icon: Dumbbell },
+  { href: "/interview", labelKey: "nav.interview", icon: MessagesSquare },
+  { href: "/tests", labelKey: "nav.tests", icon: ClipboardCheck },
+  { href: "/progress", labelKey: "nav.progress", icon: BarChart3 },
+  { href: "/settings", labelKey: "nav.settings", icon: Settings },
 ] as const;
